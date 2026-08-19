@@ -20,10 +20,9 @@ export default function Portfolio() {
     {
       title: 'Path Master – Visual Maze Solving System',
       description:
-        'Built a maze-solving visualizer in C++ that demonstrates BFS, Dijkstra, and A* with SDL-powered real-time pathfinding visualization.',
-      tech: 'C++, SDL, BFS, Dijkstra, A*',
-      github: 'https://github.com/PuLKitAtwAL',
-      live: '',
+      'Built a C++ pathfinding visualizer with SDL3 featuring BFS, Dijkstra, and A* on randomly generated weighted mazes, with animated search and path visualization.',
+      tech: 'C++, SDL3, BFS, Dijkstra, A*',
+      github: 'https://github.com/PuLKitAtwAL/PathMaster',
     },
     {
       title: 'Blog Web Application',
@@ -266,20 +265,16 @@ export default function Portfolio() {
                   >
                     <Github size={16} /> Code
                   </a>
-                  {project.live ? (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 transition hover:border-cyan-400 hover:text-cyan-400"
-                    >
-                      <ExternalLink size={16} /> Live Demo
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-white/10 px-4 py-2 text-slate-500">
-                      Live link coming soon
-                    </span>
-                  )}
+                  {project.live && (
+  <a
+    href={project.live}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 transition hover:border-cyan-400 hover:text-cyan-400"
+  >
+    <ExternalLink size={16} /> Live Demo
+  </a>
+)}
                 </div>
               </div>
             ))}
