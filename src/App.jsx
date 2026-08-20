@@ -201,7 +201,9 @@ export default function Portfolio() {
 
               <div className="relative rounded-[1.5rem] border border-white/10 bg-slate-900 p-8 text-center">
                 <>
-                  <div className="mx-auto h-32 w-32 overflow-hidden rounded-full border border-cyan-400/30 shadow-lg shadow-cyan-500/10">
+                  <div
+  className="mx-auto h-32 w-32 cursor-pointer overflow-hidden rounded-full border border-cyan-400/30 shadow-lg shadow-cyan-500/10 transition duration-300 hover:scale-105 hover:border-cyan-400"
+>
   <img
     src="/profile.jpg"
     alt="Pulkit Atwal"
@@ -429,7 +431,7 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
-      </main>
+            </main>
 
       <footer className="border-t border-white/10 px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-sm text-slate-400 md:flex-row md:text-left">
