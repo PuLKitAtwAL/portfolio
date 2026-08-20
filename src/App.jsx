@@ -35,9 +35,9 @@ export default function Portfolio() {
   ];
 
   const certifications = [
-    'NPTEL – Cloud Computing (Elite), 2025',
-    'Team Skills Certification, 2024',
-    'Design Thinking and Creativity for Innovation',
+      'Cloud Computing – NPTEL (IIT Kharagpur), Jan–Apr 2025',
+      'Introduction to Databases – Meta, 2025',
+      'IBM SQL: A Practical Introduction for Querying Databases',
   ];
 
   const codingProfiles = [
@@ -239,6 +239,37 @@ export default function Portfolio() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-6xl px-6 py-6">
+  <p className="text-sm font-medium tracking-[0.35em] text-cyan-400">
+    PROBLEM SOLVING
+  </p>
+
+  <h2 className="mt-4 text-3xl font-bold text-white">
+    Problem Solving Stats
+  </h2>
+
+  <div className="mt-8">
+    <p className="mb-3 text-sm text-slate-300">
+      Questions Solved
+    </p>
+
+    <a
+      href="https://codolio.com/profile/PxLkiT/problemSolving"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex h-36 w-36 flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 text-center shadow-lg transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-cyan-400/5"
+    >
+      <p className="text-4xl font-black text-cyan-400">
+        230+
+      </p>
+
+      <p className="mt-3 text-xs font-medium text-cyan-400">
+        View More →
+      </p>
+    </a>
+  </div>
+</section>
+
         <section id="projects" className="mx-auto max-w-6xl px-6 py-16">
           <p className="text-sm uppercase tracking-[0.3em] text-cyan-400">Projects</p>
           <h3 className="mt-3 text-3xl font-bold">Things I’ve built</h3>
@@ -307,7 +338,7 @@ export default function Portfolio() {
         </section>
 
         <section id="profiles" className="mx-auto max-w-6xl px-6 py-16">
-          <p className="text-sm uppercase tracking-[0.3em] text-cyan-400">Coding Profiles</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan-400">Profiles</p>
           <h3 className="mt-3 text-3xl font-bold">Find me online</h3>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {codingProfiles.map((profile) => {
