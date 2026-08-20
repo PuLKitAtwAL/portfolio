@@ -1,8 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ExternalLink, Github, Linkedin, Mail, Code2, Download, FileText, ChevronRight } from 'lucide-react';
 
 export default function Portfolio() {
+
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [questionsSolved, setQuestionsSolved] = useState(0);
+
+  const problemSolvingRef = useRef(null);
+
+  useEffect(() => {
+  const section = problemSolvingRef.current;
+
+  if (!section) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        const target = 234;
+        const duration = 1500;
+        const startTime = Date.now();
+
+        const timer = setInterval(() => {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+
+          setQuestionsSolved(Math.floor(progress * target));
+
+          if (progress >= 1) {
+            clearInterval(timer);
+          }
+        }, 30);
+
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.5 }
+  );
+
+  observer.observe(section);
+
+  return () => observer.disconnect();
+}, []);
 
   const skills = [
     'C++',
@@ -121,7 +160,7 @@ export default function Portfolio() {
               Building strong fundamentals, one <span className="text-cyan-400">project</span> at a time.
             </h1>
             <p className="max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-              I’m Pulkit Atwal, a Computer Science undergraduate focused on C++, Data Structures & Algorithms, and web development. I enjoy solving problems, writing clean code, and building practical software while preparing for internship opportunities in software development.
+              I’m a Computer Science student at Chandigarh University with a strong interest in problem-solving and software development. I work with C++, DSA, SQL, and frontend technologies, and enjoy building practical projects that turn concepts into working solutions.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -162,16 +201,14 @@ export default function Portfolio() {
 
               <div className="relative rounded-[1.5rem] border border-white/10 bg-slate-900 p-8 text-center">
                 <>
-                  <img
-                    src="/profile.jpg"
-                    alt="Pulkit Atwal"
-                    className="mx-auto h-32 w-32 rounded-full border border-cyan-400/30 object-cover shadow-lg shadow-cyan-500/10"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                      const fallback = e.currentTarget.nextElementSibling;
-                      if (fallback) fallback.style.display = 'flex';
-                    }}
-                  />
+                  <div className="mx-auto h-32 w-32 overflow-hidden rounded-full border border-cyan-400/30 shadow-lg shadow-cyan-500/10">
+  <img
+    src="/profile.jpg"
+    alt="Pulkit Atwal"
+    className="h-full w-full scale-126 -translate-x-4 object-cover"
+  />
+</div>
+
                   <div className="mx-auto hidden h-32 w-32 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 text-4xl font-bold text-cyan-300 shadow-lg shadow-cyan-500/10">
                     PA
                   </div>
@@ -218,7 +255,7 @@ export default function Portfolio() {
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-slate-300 shadow-xl transition duration-300 hover:border-cyan-400/30">
               <p className="leading-8">
-                I’m a Bachelor of Engineering student in Computer Science at Chandigarh University. My interests lie in problem-solving, clean coding, and building practical software solutions. I’m currently strengthening my foundations in C++, DSA, SQL, and frontend development while working on projects that improve both my technical and analytical skills.
+                I enjoy understanding how things work and turning that understanding into practical software. My current focus is on strengthening my problem-solving skills through DSA and C++, while building projects that give me hands-on experience with real development. I’m also exploring frontend technologies and working with SQL to broaden my software development skills.
               </p>
             </div>
           </div>
@@ -239,7 +276,10 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-6">
+        <section
+  ref={problemSolvingRef}
+  className="mx-auto max-w-6xl px-6 py-6"
+>
   <p className="text-sm font-medium tracking-[0.35em] text-cyan-400">
     PROBLEM SOLVING
   </p>
@@ -260,7 +300,7 @@ export default function Portfolio() {
       className="flex h-36 w-36 flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 text-center shadow-lg transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-cyan-400/5"
     >
       <p className="text-4xl font-black text-cyan-400">
-        230+
+        {questionsSolved}+
       </p>
 
       <p className="mt-3 text-xs font-medium text-cyan-400">
